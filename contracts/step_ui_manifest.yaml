@@ -223,7 +223,7 @@ forms:
   - name: ignore_robots
     widget_type: boolean
     label: Ignore robots.txt
-    help_text: 'On: request an override only if the service operator permits it. Empty or off: respect robots.txt.'
+    help_text: 'On: request an override only if the service operator permits it. Empty: respect robots.txt. Off also respects it.'
   - name: respect_robots
     widget_type: boolean
     label: Legacy robots.txt input

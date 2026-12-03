@@ -339,7 +339,7 @@
               "label": "Ignore robots.txt",
               "type": "boolean",
               "required": false,
-              "description": "On: request an override only if the service operator permits it. Empty or off: respect robots.txt."
+              "description": "On: request an override only if the service operator permits it. Empty: respect robots.txt. Off also respects it."
             },
             {
               "name": "rebuild_mapping",
