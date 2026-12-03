@@ -45,9 +45,11 @@ def test_identity_matches_between_manifest_and_descriptor():
     assert MANIFEST["kind"] == "tool_provider" and "tool" in MANIFEST["features"]
     assert MANIFEST["runtime"]["contract_version"] == "extension_host_v2"
     assert DESCRIPTOR["runtime"]["contract_version"] == "extension_host_v2"
+    # Profile connection form sections require the same host contract in both manifests.
     assert (
         DESCRIPTOR["runtime"]["compatibility"]["platform_min"]
         == MANIFEST["runtime"]["compatibility"]["platform_min"]
+        == "1.13.0"
     )
     assert MANIFEST["entrypoint"]["mode"] == "subprocess"
 
