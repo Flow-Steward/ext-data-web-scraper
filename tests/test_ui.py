@@ -79,6 +79,8 @@ def test_pages_and_ids():
     pages = list(_pages())
     assert [p["page_id"] for p in pages] == [
         "profiles",
+        "profile_defaults",
+        "profile_network",
         "service",
         "guide",
         "runs",
@@ -120,20 +122,23 @@ def test_supported_components_and_bindings():
                 assert field["options"]
 
 
-def test_only_the_profiles_page_has_a_connection_form():
-    """Owner, 0.1.18: profiles are created on Profiles; every other page uses the
-    platform's profile selector (page `connection`, ADR 0067)."""
+def test_native_profile_pages_are_separate_from_service_query_pages():
+    """Create on Profiles; advanced native editors update the same saved profile."""
     forms = [
         (page["page_id"], c["component_id"])
         for page, c in _components()
         if c["type"] == "connection_form"
     ]
-    assert forms == [("profiles", "scraper_profiles")]
+    assert forms == [
+        ("profiles", "scraper_profiles"),
+        ("profile_defaults", "scraper_profile_defaults"),
+        ("profile_network", "scraper_profile_network"),
+    ]
     pages = {page["page_id"]: page for page in _pages()}
     for page_id in ("runs", "run_detail", "service"):
         assert pages[page_id]["connection"] == {"connection_type_ids": ["scraper_profile"]}
         assert 10 <= pages[page_id]["refresh_seconds"] <= 3600
-    for page_id in ("profiles", "guide", "overview"):
+    for page_id in ("profiles", "profile_defaults", "profile_network", "guide", "overview"):
         assert "connection" not in pages[page_id]
 
 

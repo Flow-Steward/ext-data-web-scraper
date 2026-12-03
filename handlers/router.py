@@ -29,6 +29,7 @@ ActionHandler = Callable[[ActionContext], dict[str, Any]]
 
 ACTION_HANDLERS: dict[str, ActionHandler] = {
     # Connection form checks
+    "require_saved_profile": connection.require_saved_profile,
     "test_connection": connection.test_connection,
     "test_proxy": connection.test_proxy,
     "test_captcha_solver": connection.test_captcha_solver,

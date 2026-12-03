@@ -1,6 +1,16 @@
 # Actions of the Web Scraper extension. Workflow-visible actions pair with the
 # same-ID Contract V2 operation; the others are connection-form and run-page buttons.
 actions:
+- action_id: require_saved_profile
+  title: Choose a saved profile
+  description: Prevent an incomplete profile from being created on an advanced settings page. Use Edit on a profile created on Profiles.
+  required_scopes: [extension:invoke]
+  handler: {mode: extension}
+  workflow_visible: false
+  mutates_platform: false
+  parameters: []
+  result_fields: []
+  error_codes: [invalid_host_envelope, invalid_payload, internal_error]
 - action_id: validate_config
   title: Validate settings
   description: Merge the run inputs and the profile defaults; the service checks every value against

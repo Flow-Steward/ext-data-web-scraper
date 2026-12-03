@@ -1,6 +1,8 @@
 version: "1"
 pages:
   - ref: pages/profiles.yaml
+  - ref: pages/profile_defaults.yaml
+  - ref: pages/profile_network.yaml
   - ref: pages/service.yaml
   - ref: pages/guide.yaml
   - ref: pages/runs.yaml

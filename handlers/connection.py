@@ -11,6 +11,15 @@ from handlers.errors import TEST_CODE_TEXT, ScraperError
 TEST_TIMEOUT_SECONDS = 45
 
 
+def require_saved_profile(_ctx: ActionContext) -> dict[str, Any]:
+    """The UI calls this only when an advanced form has no selected connection."""
+    raise ScraperError(
+        "invalid_payload",
+        "Use Edit on a saved profile above. Create new profiles on the Profiles page.",
+        no_external_effect=True,
+    )
+
+
 def _health(ctx: ActionContext) -> dict[str, Any]:
     health = as_dict(ctx.profile.client().get("/health"))
     versions = [as_text(v) for v in as_list(as_dict(health.get("service")).get("api_versions"))]
