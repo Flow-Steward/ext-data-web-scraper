@@ -27,6 +27,11 @@ def test_version_and_host_minimum():
     for name in ("extension.yaml", "extension-descriptor.yaml"):
         manifest = yaml.safe_load((ROOT / name).read_text())
         assert manifest["runtime"]["compatibility"]["platform_min"] == "1.13.0", name
+    assert "Requires Flow Steward 0.9.36 or later." in MANIFEST["listing"]["description"]
+    assert (
+        "Web Scraper 0.1.30 needs Flow Steward 0.9.36 or later"
+        in (ROOT / "docs/setup-guide.md").read_text()
+    )
 
 
 def test_the_templates_and_workflows_carry_the_version():

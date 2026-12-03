@@ -420,8 +420,9 @@ site itself, each with its own inputs.
 - **Service** — what the service keeps on its disk, and the clean-up (see *Disk use
   and clean-up*).
 
-The pages need Flow Steward 0.9.18 or later (they read through the page's profile, and
-their tables link and filter).
+Web Scraper 0.1.30 needs Flow Steward 0.9.36 or later to show sections on
+Profiles. The pages read through the selected profile, and their tables link
+and filter.
 
 ## Running Scrape a site
 
