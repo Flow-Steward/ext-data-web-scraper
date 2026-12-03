@@ -7,6 +7,13 @@ tables. `.github/scripts/build_guide_page.py` copies it into
 
 ## How it works
 
+**First install?** This extension needs the separate, self-hosted
+[Web Scraper service](https://github.com/Flow-Steward/web-scraper-service).
+Follow its [Docker Compose installation instructions](https://github.com/Flow-Steward/web-scraper-service#run-with-docker-compose-recommended)
+using the provided `docker-compose.yml` and `.env.example`. Then create a scraper
+profile on **Profiles**, save it, **Approve use of secrets** and **Test service**.
+Continue with the *Setup checklist* below for the webhook and workflows.
+
 Three parts work together:
 
 - The **scraper service** (a separate container) loads pages, passes protection
@@ -21,6 +28,10 @@ Three parts work together:
   - **Scraper events** runs when the service calls back (a signed webhook): for a
     finished or failed crawl it wakes the Scrape a site job that waits for it; for a
     template that stopped extracting it repairs the mapping with AI.
+
+**Keep both workflows enabled.** Scrape a site durably waits in its original job
+and fetches the results there. Scraper events remains required as the signed event
+receiver: it wakes that wait and handles mapping repair and problems.
 
 A third, optional template, **Service maintenance**, cleans up the service's disk
 once a week (see *Disk use and clean-up*).
@@ -159,11 +170,12 @@ price on a sale page (*price_is_old_price*); the AI then corrects it.
 Do these once per Flow Steward project, in this order.
 
 1. **Run the scraper service** with Docker Compose. Get `docker-compose.yml` and
-   `.env.example` from https://github.com/Flow-Steward/web-scraper-service (its README,
-   *Run with Docker Compose*), save `.env.example` as `.env` next to it, fill `.env`,
+   `.env.example` from the [service repository](https://github.com/Flow-Steward/web-scraper-service).
+   Follow its [Docker Compose installation instructions](https://github.com/Flow-Steward/web-scraper-service#run-with-docker-compose-recommended):
+   save `.env.example` as `.env` next to it, fill `.env`,
    then run `docker compose up -d`. The first start builds the image on your machine
    from the service's public source: about 10–15 minutes and about 6 GB of disk
-   (linux/amd64 or linux/arm64; about 2 GB of memory per running browser job). `.env`:
+   (linux/amd64 or linux/arm64; the Compose file sets a 3 GB memory limit for the service). `.env`:
    - `WSS_API_TOKEN` — required; a long random value (`openssl rand -hex 32`). You
      type it into the profile.
    - `WSS_SECRETS_KEY` — required to start runs (`openssl rand -hex 32`); without it
@@ -172,8 +184,9 @@ Do these once per Flow Steward project, in this order.
      (default `flow-steward_default`). The service joins it and the platform reaches it
      at `http://web-scraper:8080`.
    - `WSS_ALLOW_CHALLENGE_CLICK=1` allows the checkbox click on protected sites;
-     `WSS_ALLOW_SOLVERS=1` allows paid solvers; `WSS_ALLOW_ROBOTS_OVERRIDE=1` allows
-     ignoring robots.txt. All are off by default; use them only where you may.
+     `WSS_ALLOW_SOLVERS=1` allows paid solvers. Both are off by default; use them only
+     where you may. Robots.txt is controlled per run with **Respect robots.txt**
+     (normally on); per-run switching requires the updated scraper service.
    - Optional limits `WSS_LIMIT_<NAME>`, e.g. `WSS_LIMIT_MAX_PAGES_PER_JOB`.
    - A service on a private address (Docker network, 10.x, 192.168.x) needs
      `FS_ALLOW_PRIVATE_REMOTE_URLS=1` in the platform's environment
@@ -548,8 +561,11 @@ the service's. Webhooks and schedules pass the same fields.
   waits for the product page selector. Empty: 10000.
 - **Extra HTTP headers** (`headers`) — e.g. `{"Accept-Language": "de-DE"}`; no
   credentials or cookies.
-- **Respect robots.txt** (`respect_robots`) — off ignores robots.txt (only if the
-  service allows it). Empty: on.
+- **Respect robots.txt** (`respect_robots`) — on respects robots.txt for this run;
+  off ignores it for this run. Empty: site settings, then the profile's default,
+  normally on. Per-run switching requires the updated scraper service; older
+  services may force an off value back on. With the updated service, no environment
+  change or service restart is needed.
 - **Links not to skip** (`link_rules_off`) — a list of link rules to switch off for
   this run, e.g. `["facet_params"]`. Empty: every rule on. See *Links the scraper
   skips*.

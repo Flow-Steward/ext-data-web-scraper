@@ -307,7 +307,7 @@
     },
     "block_heavy_resources": {
       "type": "boolean",
-      "description": "Browser fetches skip images, media and fonts.",
+      "description": "Browser setup and crawl fetches skip images, media, fonts and known third-party chat/marketing widgets. Required external scripts, APIs and challenge resources remain available. Set false to disable this resource economy policy.",
       "default": true
     },
     "extraction_mode": {
@@ -350,7 +350,7 @@
     },
     "respect_robots": {
       "type": "boolean",
-      "description": "Honour robots.txt. `false` is ignored with warning `robots_override_not_allowed` unless the service allows an override.",
+      "description": "Honour robots.txt. Defaults to true; set false in run inputs, site settings or profile defaults to ignore robots.txt for the run, without an environment change or service restart.",
       "default": true
     },
     "rebuild_mapping": {
@@ -1011,7 +1011,7 @@
               "$ref": "#/$defs/unset"
             }
           ],
-          "description": "Honour robots.txt. `false` is ignored with warning `robots_override_not_allowed` unless the service allows an override."
+          "description": "Honour robots.txt. Defaults to true; set false in run inputs, site settings or profile defaults to ignore robots.txt for the run, without an environment change or service restart."
         },
         "rebuild_mapping": {
           "anyOf": [
@@ -1727,7 +1727,8 @@
             },
             "robots_override_allowed": {
               "type": "boolean",
-              "default": false
+              "default": true,
+              "description": "Compatibility capability, always true: respect_robots can be configured per run without an operator gate."
             },
             "steps_allowed": {
               "type": "array",

@@ -6,6 +6,13 @@ content: |
   number) from websites into **two files** your workflows process: `result.jsonl` (JSON
   Lines) and `result.csv`.
 
+  **First install?** Run the separate, self-hosted
+  [Web Scraper service](https://github.com/Flow-Steward/web-scraper-service) using its
+  [Docker Compose installation instructions](https://github.com/Flow-Steward/web-scraper-service#run-with-docker-compose-recommended).
+  Then create a scraper profile on **Profiles**, save it, **Approve use of secrets**
+  and **Test service**. The **Guide** setup checklist continues with the webhook and
+  workflows.
+
   - A separate **scraper service** (a Docker container you run) loads the pages and
     extracts the records. It respects robots.txt by default, does not log in to sites and
     cannot promise to get past every bot protection.
