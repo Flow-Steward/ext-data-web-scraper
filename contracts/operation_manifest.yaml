@@ -222,7 +222,7 @@ operations:
     value_type: boolean
     required: false
     display_name: Respect robots.txt
-    description: 'Off: ignore robots.txt (only if the service allows it). Empty: the profile''s default, normally on.'
+    description: 'On: respect robots.txt for this run. Off: ignore it for this run (requires the updated scraper service). Empty: site settings, then the profile''s default, normally on.'
   - name: rebuild_mapping
     value_type: boolean
     required: false

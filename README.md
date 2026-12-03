@@ -3,6 +3,11 @@
 Collect product and page data from websites into a CSV or JSON Lines file for
 your Flow Steward workflows, through a scraper service you run yourself.
 
+**First install?** The extension needs the separate, self-hosted
+[Web Scraper service](https://github.com/Flow-Steward/web-scraper-service).
+Start with its [Docker Compose installation instructions](https://github.com/Flow-Steward/web-scraper-service#run-with-docker-compose-recommended),
+then create a connection on the extension's **Profiles** page.
+
 `flowsteward.web-scraper` scrapes sites through the separate **Web Scraper
 service** (a Docker container built on Crawlee for Python) and hands your workflow
 the records of each crawl as `result.jsonl` (one JSON record per line) and
@@ -53,6 +58,15 @@ answer is scrubbed against the profile's secrets).
 
 ## Set up and use
 
+1. Run the separate [Web Scraper service](https://github.com/Flow-Steward/web-scraper-service)
+   using its provided `docker-compose.yml` and `.env.example`. Follow the
+   [Docker Compose installation instructions](https://github.com/Flow-Steward/web-scraper-service#run-with-docker-compose-recommended)
+   for the required API token, secrets key and network settings.
+2. On **Profiles**, create a scraper profile with the service URL and API token.
+   Save it, **Approve use of secrets**, then **Test service**.
+3. Follow the **Guide** setup checklist to connect the **Scraper events** webhook
+   and enable the **Scrape a site** and **Scraper events** workflows.
+
 The guide is in the extension itself: page **Guide** (and the same text in
 [`docs/setup-guide.md`](docs/setup-guide.md)) has the setup checklist, every run form
 field with its default and when to set it, the steps of both workflows and a
@@ -62,7 +76,7 @@ the scraper service is created; **About** has the short version.
 ## Use it responsibly
 
 Scrape only sites whose terms allow it. The service respects robots.txt by
-default (ignoring it needs an operator switch on the service), keeps a pause
+default; the updated service lets you choose **Respect robots.txt** per run. It keeps a pause
 between pages and slows down when a site struggles. It does not log in to sites,
 and it cannot promise to get past CAPTCHAs or bot protection: the model-free
 checkbox click and paid solvers are off unless the service operator allows them,

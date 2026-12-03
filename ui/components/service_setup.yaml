@@ -1,0 +1,15 @@
+component_id: service_setup
+type: markdown
+title: 'Start here: set up the scraper service'
+content: |
+  This extension connects to a separate, self-hosted
+  [Web Scraper service](https://github.com/Flow-Steward/web-scraper-service).
+  **Run the service first:** follow its
+  [Docker Compose installation instructions](https://github.com/Flow-Steward/web-scraper-service#run-with-docker-compose-recommended)
+  using the provided `docker-compose.yml` and `.env.example`.
+
+  Then create a scraper profile below with the service URL and API token. Save it,
+  **Approve use of secrets**, then **Test service**.
+
+  Continue on **Guide** for the **Scraper events** webhook and the
+  **Scrape a site** and **Scraper events** workflows.

@@ -223,7 +223,7 @@ forms:
   - name: respect_robots
     widget_type: boolean
     label: Respect robots.txt
-    help_text: 'Off: ignore robots.txt (only if the service allows it). Empty: the profile''s default, normally on.'
+    help_text: 'On: respect robots.txt for this run. Off: ignore it for this run (requires the updated scraper service). Empty: site settings, then the profile''s default, normally on.'
   - name: rebuild_mapping
     widget_type: boolean
     label: Build a new mapping
