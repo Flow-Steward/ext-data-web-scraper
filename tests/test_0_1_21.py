@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 from fake_service import example
+from packaging.version import Version
 from test_pages_0_1_18 import query  # noqa: F401 - the page query fixture
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,13 +73,15 @@ def test_events_link_the_job(query, service):  # noqa: F811
     assert unclaimed["job_path"] == "" and unclaimed["job"] == ""
 
 
-def test_host_minimum_is_1_8_0():
+def test_host_minimum_supports_connection_slots():
     for name in ("extension.yaml", "extension-descriptor.yaml"):
         manifest = yaml.safe_load((ROOT / name).read_text())
-        assert manifest["runtime"]["compatibility"]["platform_min"] == "1.8.0", name
+        assert Version(manifest["runtime"]["compatibility"]["platform_min"]) >= Version("1.8.0"), (
+            name
+        )
 
 
 def test_guide_and_version():
     guide = (ROOT / "docs/setup-guide.md").read_text(encoding="utf-8")
     assert "Click a row (or its site) to open Run detail." in guide
-    assert "Flow Steward 0.9.18 or later" in guide
+    assert "0.1.21 needs Flow Steward 0.9.18 or later" in guide

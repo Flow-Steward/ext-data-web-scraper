@@ -45,10 +45,10 @@ def test_identity_matches_between_manifest_and_descriptor():
     assert MANIFEST["kind"] == "tool_provider" and "tool" in MANIFEST["features"]
     assert MANIFEST["runtime"]["contract_version"] == "extension_host_v2"
     assert DESCRIPTOR["runtime"]["contract_version"] == "extension_host_v2"
-    # Page queries with a connection (ADR 0067, 1.7.0), grid links and filters and
-    # connection slots (ADR 0068, 1.8.0 = Flow Steward 0.9.18), in both manifests.
-    assert DESCRIPTOR["runtime"]["compatibility"]["platform_min"] == "1.8.0"
-    assert MANIFEST["runtime"]["compatibility"]["platform_min"] == "1.8.0"
+    assert (
+        DESCRIPTOR["runtime"]["compatibility"]["platform_min"]
+        == MANIFEST["runtime"]["compatibility"]["platform_min"]
+    )
     assert MANIFEST["entrypoint"]["mode"] == "subprocess"
 
 

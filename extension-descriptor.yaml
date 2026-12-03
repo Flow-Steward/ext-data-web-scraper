@@ -1,7 +1,7 @@
 schema_version: extension_descriptor_v1
 lifecycle: {data_schema_version: 1, data_migrations: []}
 extension_id: flowsteward.web-scraper
-release_version: 0.1.30-dev.9
+release_version: 0.1.30
 extension_type: service_extension
 identity:
   display_name: Web Scraper
@@ -34,7 +34,7 @@ distribution:
 runtime:
   contract_version: extension_host_v2
   compatibility:
-    platform_min: 1.8.0
+    platform_min: 1.13.0
   extension_contract_v2:
     connection_types: contracts/connection_types.yaml
     operation_manifest: contracts/operation_manifest.yaml

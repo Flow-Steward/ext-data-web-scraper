@@ -13,6 +13,7 @@ import pytest
 import yaml
 from conftest import ROOT_SCOPE
 from jsonschema import Draft202012Validator
+from packaging.version import Version
 from test_templates import EVENT_INPUTS, IMPL, SCRAPE_INPUTS, _action, _connector, _tabular
 from workflow_sim import Walk
 
@@ -50,7 +51,7 @@ def test_the_three_workflows_are_published():
         assert rows[wid]["publish"] is True
         assert rows[wid]["ref"] == f"artifacts/workflows/{wid}.yaml"
         assert WORKFLOWS[wid]["workflow_id"] == wid
-    assert DESCRIPTOR["runtime"]["compatibility"]["platform_min"] == "1.8.0"
+    assert Version(DESCRIPTOR["runtime"]["compatibility"]["platform_min"]) >= Version("1.8.0")
 
 
 def test_they_are_generated_from_the_templates():

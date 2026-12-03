@@ -1,6 +1,4 @@
-# The scraper_profile connection form. The platform's connection form shows one
-# flat list (no sections), so labels carry the group name and tier fields
-# appear only when the tier's provider is chosen.
+# Existing profile saves keep the selected connection and its stored secrets.
 component_id: scraper_profiles
 type: connection_form
 title: Scraper profiles
@@ -53,6 +51,82 @@ defaults:
   proxy_tier3_session_mode: rotating
   solver_provider: none
 ui_schema:
+  sections:
+  - section_id: service
+    title: Service and webhook
+    variant: card
+    field_ids:
+    - display_name
+    - profile_name
+    - service_url
+    - service_token
+    - request_timeout_seconds
+    - webhook_url
+    - webhook_signing_secret
+  - section_id: crawl
+    title: Crawl, browser and mapping
+    variant: card
+    field_ids:
+    - default_discovery_mode
+    - default_fetch_mode
+    - default_browser
+    - default_max_concurrency
+    - default_max_requests_per_minute
+    - default_delay_min_seconds
+    - default_delay_max_seconds
+    - default_max_retries
+    - default_block_heavy_resources
+    - default_sample_count
+    - default_required_fill_threshold
+    - default_max_refinements
+    - default_max_repairs_per_template
+    - default_max_repairs_per_job
+  - section_id: network
+    title: Network
+    variant: card
+    field_ids:
+    - default_max_clicks_per_job
+    - proxy_tier1_provider
+    - proxy_tier1_protocol
+    - proxy_tier1_host
+    - proxy_tier1_port
+    - proxy_tier1_auth_mode
+    - proxy_tier1_username
+    - proxy_tier1_password
+    - proxy_tier1_proxy_urls
+    - proxy_tier1_country
+    - proxy_tier1_city
+    - proxy_tier1_session_mode
+    - proxy_tier1_sticky_minutes
+    - proxy_tier2_provider
+    - proxy_tier2_protocol
+    - proxy_tier2_host
+    - proxy_tier2_port
+    - proxy_tier2_auth_mode
+    - proxy_tier2_username
+    - proxy_tier2_password
+    - proxy_tier2_proxy_urls
+    - proxy_tier2_country
+    - proxy_tier2_city
+    - proxy_tier2_session_mode
+    - proxy_tier2_sticky_minutes
+    - proxy_tier3_provider
+    - proxy_tier3_protocol
+    - proxy_tier3_host
+    - proxy_tier3_port
+    - proxy_tier3_auth_mode
+    - proxy_tier3_username
+    - proxy_tier3_password
+    - proxy_tier3_proxy_urls
+    - proxy_tier3_country
+    - proxy_tier3_city
+    - proxy_tier3_session_mode
+    - proxy_tier3_sticky_minutes
+    - solver_provider
+    - solver_api_key
+    - solver_endpoint
+    - solver_max_solves_per_job
+    - tier
   actions:
     test_label: Test service
     test_proxy:
