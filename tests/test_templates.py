@@ -59,7 +59,7 @@ SITE_SETTINGS = [
     "wait_after_load_ms",
     "wait_for_selector_ms",
     "headers",
-    "ignore_robots",
+    "respect_robots",
     "rebuild_mapping",
     "debug",
 ]  # task document 5.3; `proxy_tiers` is the contract's `use_proxy_tiers`
@@ -226,7 +226,7 @@ RUN_FORM = [
     "wait_after_load_ms",
     "wait_for_selector_ms",
     "headers",
-    "respect_robots",
+    "ignore_robots",
     "rebuild_mapping",
     # 0.1.20 (service README 4.11): links the crawl skips
     "link_rules_off",
