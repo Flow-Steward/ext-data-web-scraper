@@ -8,7 +8,6 @@ from pathlib import Path
 
 import yaml
 from fake_service import example
-from packaging.version import Version
 from test_pages_0_1_18 import query  # noqa: F401 - the page query fixture
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,9 +75,8 @@ def test_events_link_the_job(query, service):  # noqa: F811
 def test_host_minimum_supports_connection_slots():
     for name in ("extension.yaml", "extension-descriptor.yaml"):
         manifest = yaml.safe_load((ROOT / name).read_text())
-        assert Version(manifest["runtime"]["compatibility"]["platform_min"]) >= Version("1.8.0"), (
-            name
-        )
+        # Profile connection form sections require host contract 1.13.0.
+        assert manifest["runtime"]["compatibility"]["platform_min"] == "1.13.0", name
 
 
 def test_guide_and_version():
