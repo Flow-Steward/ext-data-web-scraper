@@ -227,10 +227,11 @@ def test_run_inputs_and_site_settings_are_job_settings():
     from handlers.settings import RUN_INPUT_KEYS, SITE_SETTING_KEYS
 
     job_settings = schema("job_config.schema.json")["$defs"]["job_settings"]["properties"]
-    assert set(RUN_INPUT_KEYS) | {"urls"} <= set(job_settings)
+    assert (set(RUN_INPUT_KEYS) - {"ignore_robots"}) | {"respect_robots", "urls"} <= set(job_settings)
     assert set(SITE_SETTING_KEYS) <= set(job_settings)
     validate_inputs = {row["name"] for row in OPERATIONS["validate_config"]["inputs"]}
     assert validate_inputs == set(RUN_INPUT_KEYS) | {
+        "respect_robots",
         "urls",
         "urls_file",
         "site_settings",

@@ -76,7 +76,7 @@ the scraper service is created; **About** has the short version.
 ## Use it responsibly
 
 Scrape only sites whose terms allow it. The service respects robots.txt by
-default; the updated service lets you choose **Respect robots.txt** per run. It keeps a pause
+default. The **Ignore robots.txt** run option requires operator permission. The service keeps a pause
 between pages and slows down when a site struggles. It does not log in to sites,
 and it cannot promise to get past CAPTCHAs or bot protection: the model-free
 checkbox click and paid solvers are off unless the service operator allows them,

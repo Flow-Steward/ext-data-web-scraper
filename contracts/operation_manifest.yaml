@@ -218,11 +218,16 @@ operations:
     required: false
     display_name: Extra HTTP headers
     description: 'Extra request headers, e.g. {"Accept-Language": "de-DE"}. No credentials or cookies. Empty: none.'
+  - name: ignore_robots
+    value_type: boolean
+    required: false
+    display_name: Ignore robots.txt
+    description: 'On: request an override only if the service operator permits it. Empty or off: respect robots.txt.'
   - name: respect_robots
     value_type: boolean
     required: false
-    display_name: Respect robots.txt
-    description: 'On: respect robots.txt for this run. Off: ignore it for this run (requires the updated scraper service). Empty: site settings, then the profile''s default, normally on.'
+    display_name: Legacy robots.txt input
+    description: 'Compatibility with older workflow revisions. Use Ignore robots.txt to request an override.'
   - name: rebuild_mapping
     value_type: boolean
     required: false

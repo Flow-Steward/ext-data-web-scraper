@@ -59,7 +59,7 @@ SITE_SETTINGS = [
     "wait_after_load_ms",
     "wait_for_selector_ms",
     "headers",
-    "respect_robots",
+    "ignore_robots",
     "rebuild_mapping",
     "debug",
 ]  # task document 5.3; `proxy_tiers` is the contract's `use_proxy_tiers`
@@ -267,7 +267,7 @@ def test_run_form_settings_and_admin_sitemap_settings_are_separate():
     from handlers.settings import RUN_INPUT_KEYS, SITE_SETTING_KEYS, SITEMAP_SETTING_KEYS
 
     assert list(SITE_SETTING_KEYS) == SITE_SETTINGS  # still read from old project copies
-    assert set(SITE_SETTINGS) - SITEMAP_SETTING_KEYS <= set(
+    assert set(SITE_SETTINGS) - SITEMAP_SETTING_KEYS - {"respect_robots"} <= set(
         RUN_FORM
     )  # browser_os, canvas_noise: run form only
     assert [name for name in RUN_FORM if name not in {"urls", "urls_file", "run_name"}] == list(

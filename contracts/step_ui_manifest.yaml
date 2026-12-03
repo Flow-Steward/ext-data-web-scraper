@@ -220,10 +220,14 @@ forms:
     widget_type: json
     label: Extra HTTP headers
     help_text: 'Extra request headers, e.g. {"Accept-Language": "de-DE"}. No credentials or cookies. Empty: none.'
+  - name: ignore_robots
+    widget_type: boolean
+    label: Ignore robots.txt
+    help_text: 'On: request an override only if the service operator permits it. Empty or off: respect robots.txt.'
   - name: respect_robots
     widget_type: boolean
-    label: Respect robots.txt
-    help_text: 'On: respect robots.txt for this run. Off: ignore it for this run (requires the updated scraper service). Empty: site settings, then the profile''s default, normally on.'
+    label: Legacy robots.txt input
+    help_text: 'Compatibility with older workflow revisions. Use Ignore robots.txt to request an override.'
   - name: rebuild_mapping
     widget_type: boolean
     label: Build a new mapping
