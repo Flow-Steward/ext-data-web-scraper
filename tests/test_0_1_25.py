@@ -247,7 +247,7 @@ def test_the_installed_card_is_short_and_the_catalog_page_detailed():
         "robots.txt is respected by default",
         "does not log in to sites",
         "cannot promise to get past CAPTCHAs",
-        "Requires Flow Steward",
+        "Requires Flow Steward 0.9.36 or later",
     ):
         assert words in description, words
     assert listing["setup_summary"].startswith("Run the Web Scraper service in Docker")
