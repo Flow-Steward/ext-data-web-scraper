@@ -2,7 +2,7 @@ manifest_version: 2
 lifecycle: {data_schema_version: 1, data_migrations: []}
 extension_id: flowsteward.web-scraper
 kind: tool_provider
-version: 0.1.30-dev.9
+version: 0.1.30
 display_name: Web Scraper
 # The installed extension's card and detail page show this line (and the descriptor's
 # identity.description); the catalog shows listing.description.
@@ -76,7 +76,7 @@ runtime:
   # Pages read the service through the page's profile (ADR 0067, host 1.7.0); grid
   # links and filters, and connection slots (ADR 0068), need host 1.8.0 (0.9.18).
   compatibility:
-    platform_min: 1.8.0
+    platform_min: 1.13.0
   extension_contract_v2:
     connection_types: contracts/connection_types.yaml
     operation_manifest: contracts/operation_manifest.yaml

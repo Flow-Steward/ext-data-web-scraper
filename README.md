@@ -16,7 +16,7 @@ step; politeness, proxies and an optional challenge solver are set per scraper
 profile and run.
 
 - Kind: `tool_provider`, subprocess entrypoint, host contract `extension_host_v2`
-- Requires Flow Steward 0.9.18 or later (extension host 1.8.0)
+- Requires Flow Steward 0.9.36 or later (extension host 1.13.0)
 - Catalog category: Data (also AI)
 - Licence: Apache-2.0 (see `LICENSE`, `NOTICE`)
 
@@ -29,7 +29,7 @@ profile and run.
 | Composite action `build_mapping` (ADR 0065), its implementation workflow, the mapping agent and skill | `artifacts/workflows/impl_build_mapping.yaml`, `artifacts/agents/`, `artifacts/skills/` |
 | Read-only workflows of the extension: Scrape a site, Scraper events, Service maintenance | `artifacts/workflows/` (generated from the templates by `.github/scripts/extension_workflows.py`) |
 | Templates to import into a project (Workflows → Import YAML) | `templates/scrape_site.bundle.yaml`, `templates/scraper_events.bundle.yaml`, `templates/service_maintenance.bundle.yaml` (same content as the `.bundle.json` files) |
-| Extension pages: Profiles (first), Service, Guide, Runs, Run detail, About (Service, Runs and Run detail use the profile chosen in the page's selector; Flow Steward 0.9.18+) | `ui/` |
+| Extension pages: Profiles (first), Service, Guide, Runs, Run detail, About (Service, Runs and Run detail use the profile chosen in the page's selector) | `ui/` |
 | The service contract the actions call (copied; a test fails when it drifts) | `service_contract/` |
 
 ### Actions
@@ -116,18 +116,18 @@ Package with `python .github/scripts/package_extension.py` (writes
 `dist/flowsteward.web-scraper-<version>.zip`). `docs/DEV-LOG.md` records the
 decisions taken while building it.
 
-## Generic catalogue development candidate
+## Catalogue discovery and variants
 
-This branch is an unreleased development candidate. It adds bounded discovery through
-intermediate pages and JavaScript listings, typed record inclusion filters and
-per-variant DOM fields. Discovery never relies on a maintained product URL list.
+Catalogue discovery can follow intermediate pages and JavaScript listings.
+Mappings can use typed record inclusion filters and read DOM fields for each
+variant. Discovery never relies on a maintained product URL list.
 Mappings still describe each site's observed data and selectors. Required values
 are checked on included variants; unknown inclusion inputs report incomplete
 extraction. Optional missing values can remain null without inheriting a parent
 value. Navigation limits and unsupported controls must be reviewed before claiming
 complete catalogue coverage. Test and deployment evidence is separate from a release.
 
-The unreleased nested-variant candidate requires a matching service contract.
+Nested variants require a scraper service with the matching extraction contract.
 Embedded JSON sources can select parent editions with `path` and their packages
 with `children_path`; fields read `raw.<path>` for a package and
 `parent.raw.<path>` for its corresponding edition. The mapping author receives
