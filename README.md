@@ -29,7 +29,7 @@ profile and run.
 | Composite action `build_mapping` (ADR 0065), its implementation workflow, the mapping agent and skill | `artifacts/workflows/impl_build_mapping.yaml`, `artifacts/agents/`, `artifacts/skills/` |
 | Read-only workflows of the extension: Scrape a site, Scraper events, Service maintenance | `artifacts/workflows/` (generated from the templates by `.github/scripts/extension_workflows.py`) |
 | Templates to import into a project (Workflows → Import YAML) | `templates/scrape_site.bundle.yaml`, `templates/scraper_events.bundle.yaml`, `templates/service_maintenance.bundle.yaml` (same content as the `.bundle.json` files) |
-| Extension pages: Profiles (first: service and webhook), Defaults (crawl and mapping), Network (proxy tiers and solver), Service, Guide, Runs, Run detail, About, Support (Service, Runs and Run detail use the profile chosen in the page's selector; Flow Steward 0.9.18+) | `ui/` |
+| Extension pages: Profiles (first), Service, Guide, Runs, Run detail, About (Service, Runs and Run detail use the profile chosen in the page's selector; Flow Steward 0.9.18+) | `ui/` |
 | The service contract the actions call (copied; a test fails when it drifts) | `service_contract/` |
 
 ### Actions
@@ -73,11 +73,6 @@ field with its default and when to set it, the steps of both workflows and a
 troubleshooting list. The extension opens on **Profiles**, where the connection to
 the scraper service is created; **About** has the short version.
 
-Optional profile tuning is on **Defaults** and **Network**. Use **Edit** on a saved
-profile to load its values; save and approve its secrets before switching pages.
-Each page keeps settings and stored secrets from the other pages. The ordinary
-Scrape a site launcher retains its existing layout.
-
 ## Use it responsibly
 
 Scrape only sites whose terms allow it. The service respects robots.txt by
@@ -117,8 +112,6 @@ also runs the mapping workflow against a local service checkout's real extractio
 engine. It verifies bounded optional-field review, null absences and preservation
 of the latest tested passing mapping without suppliers, proxies or paid AI.
 
-The native profile forms are generated from `ui/components/profile_connection_form.yaml`:
-run `python .github/scripts/build_profile_pages.py` after changing their fields.
 Package with `python .github/scripts/package_extension.py` (writes
 `dist/flowsteward.web-scraper-<version>.zip`). `docs/DEV-LOG.md` records the
 decisions taken while building it.

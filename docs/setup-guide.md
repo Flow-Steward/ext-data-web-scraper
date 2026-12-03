@@ -204,12 +204,11 @@ Do these once per Flow Steward project, in this order.
    - **Service · Token**: type the token (choosing a stored secret is refused when
      the profile is created).
    - Leave the webhook fields empty for now (step 6 fills them).
-   - Save, then press **Approve use of secrets** on the profile's card, then **Test
-     service**.
-   - On **Network**, use **Edit** on the saved profile for **Proxy tier 1–3**
-     (optional): tier 1 is tried first. Protected sites need a
+   - **Proxy tier 1–3** (optional): tier 1 is tried first. Protected sites need a
      **sticky** session, best a residential proxy. *Generic* takes
      `scheme://user:password@host:port`.
+   - Save, then press **Approve use of secrets** on the profile's card, then **Test
+     service**.
 4. **Approve use of secrets again after every change** of the profile and after
    every extension update. Until then every action fails with
    `secret_configuration_unapproved`.
@@ -401,20 +400,7 @@ site itself, each with its own inputs.
 
 ## The pages
 
-- **Profiles** — create a scraper profile and edit its service URL, token and
-  events webhook. The Compose installation link is visible before a profile exists.
-- **Defaults** — optional crawl, browser, rate and mapping defaults. Use **Edit**
-  on a saved profile to load its values; save before switching pages.
-- **Network** — optional proxy tiers and challenge solver. Use **Edit** on the
-  saved profile, save changes, **Approve use of secrets**, then test what you configured.
-  The tier's extra fields appear only when its provider is chosen.
-
-Each profile page updates the same project connection and keeps the settings and
-stored secrets belonging to the other pages. After every change, approve use of
-secrets again. Create new profiles on **Profiles**; **Defaults** and **Network**
-require choosing **Edit** on a profile first. The ordinary **Scrape a site** run
-form keeps its existing field layout; these pages organize the reusable profile.
-
+- **Profiles** — the only place to create and edit a scraper profile.
 - **Service**, **Runs** and **Run detail** use the profile chosen in the selector at
   the top of the page, next to the project. With one profile it is chosen for you.
   These pages load by themselves; there is nothing to type.

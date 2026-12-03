@@ -1,5 +1,0 @@
-page_id: profile_defaults
-title: Defaults
-description: Optional crawl, browser, rate and mapping defaults for a saved scraper profile. Use Edit to load that profile, then save this page before switching pages.
-components:
-  - ref: ../components/profile_defaults_form.yaml

@@ -1,6 +1,7 @@
 page_id: profiles
 title: Profiles
-description: Start here - create a scraper profile with its service URL, token and events webhook. Optional crawl defaults and network settings have their own pages. Save, approve use of secrets, test; the Guide page has the full checklist.
+description: Start here - a scraper profile connects this project to the scraper service (URL, token, webhook, proxies). Save, approve use of secrets, test; the Guide page has the full setup checklist.
 components:
   - ref: ../components/service_setup.yaml
-  - ref: ../components/profile_service_form.yaml
+  - ref: ../components/profile_connection_form.yaml
+  - ref: ../components/profiles_help.yaml

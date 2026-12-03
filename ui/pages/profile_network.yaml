@@ -1,6 +1,0 @@
-page_id: profile_network
-title: Network
-description: Optional proxy tiers and challenge solver for a saved scraper profile. Use Edit to load that profile, save and approve its secrets, then test only what you configured.
-components:
-  - ref: ../components/profile_network_form.yaml
-  - ref: ../components/profiles_help.yaml

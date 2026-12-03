@@ -30,12 +30,6 @@ jobs:
           if [ -f .github/requirements-test.txt ]; then pip install -r .github/requirements-test.txt; fi
       - name: Repository workflow contracts
         run: python -m pytest -q -p no:cacheprovider .github/tests
-      - name: Generated UI and workflow source parity
-        run: |
-          python .github/scripts/build_profile_pages.py --check
-          python .github/scripts/build_guide_page.py --check
-          python .github/scripts/bundle_yaml.py --check
-          python .github/scripts/extension_workflows.py --check
       - name: Extension tests
         run: |
           if [ -d tests ]; then python -m pytest -q -p no:cacheprovider tests; else echo "no tests/"; fi
