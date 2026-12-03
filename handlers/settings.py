@@ -58,7 +58,7 @@ RUN_INPUT_KEYS = (
     "wait_after_load_ms",
     "wait_for_selector_ms",
     "headers",
-    "respect_robots",
+    "ignore_robots",
     "rebuild_mapping",
     # Service 2026-11-14 (README 4.11): links the crawl skips.
     "link_rules_off",
@@ -126,6 +126,7 @@ INTEGER_KEYS = {
 }
 NUMBER_KEYS = {"delay_min_seconds", "delay_max_seconds"}
 BOOLEAN_KEYS = {
+    "ignore_robots",
     "single_page",
     "challenge_click",
     "use_solver",
@@ -288,6 +289,9 @@ def run_inputs_layer(inputs: dict[str, Any], url_entries: list[dict[str, str]]) 
     for key in RUN_INPUT_KEYS:
         if key in inputs:
             layer[key] = coerce_setting(key, inputs.get(key))
+    # An unchecked schedule checkbox is false even when the host supplies it
+    # implicitly. Never interpret the legacy respect_robots=false as consent.
+    layer["respect_robots"] = layer.pop("ignore_robots", None) is not True
     if not is_unset(layer.get("link_rules_off")):
         layer["link_rules_off"] = _link_rules_off(layer["link_rules_off"])
     if url_entries:

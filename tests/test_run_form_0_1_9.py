@@ -92,10 +92,11 @@ def test_a_run_with_every_field_empty_uses_the_defaults(service, tmp_path):
     )
     assert outcome == "stop_success", walk.failures
     layer = service.calls("POST", "/v1/config/validate")[0]["body"]["run_inputs"]
+    assert layer["respect_robots"] is True
     assert all(
         value is None
         for key, value in layer.items()
-        if key not in {"site_url", "extraction_instructions"}
+        if key not in {"site_url", "extraction_instructions", "respect_robots"}
     )
 
 

@@ -350,7 +350,7 @@
     },
     "respect_robots": {
       "type": "boolean",
-      "description": "Honour robots.txt. Defaults to true; set false in run inputs, site settings or profile defaults to ignore robots.txt for the run, without an environment change or service restart.",
+      "description": "Honour robots.txt. `false` is ignored with warning `robots_override_not_allowed` unless the service allows an override.",
       "default": true
     },
     "rebuild_mapping": {
@@ -1011,7 +1011,7 @@
               "$ref": "#/$defs/unset"
             }
           ],
-          "description": "Honour robots.txt. Defaults to true; set false in run inputs, site settings or profile defaults to ignore robots.txt for the run, without an environment change or service restart."
+          "description": "Honour robots.txt. `false` is ignored with warning `robots_override_not_allowed` unless the service allows an override."
         },
         "rebuild_mapping": {
           "anyOf": [
@@ -1727,8 +1727,7 @@
             },
             "robots_override_allowed": {
               "type": "boolean",
-              "default": true,
-              "description": "Compatibility capability, always true: respect_robots can be configured per run without an operator gate."
+              "default": false
             },
             "steps_allowed": {
               "type": "array",

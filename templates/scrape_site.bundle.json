@@ -335,11 +335,11 @@
               "description": "Extra request headers, e.g. {\"Accept-Language\": \"de-DE\"}. No credentials or cookies. Empty: none."
             },
             {
-              "name": "respect_robots",
-              "label": "Respect robots.txt",
+              "name": "ignore_robots",
+              "label": "Ignore robots.txt",
               "type": "boolean",
               "required": false,
-              "description": "On: respect robots.txt for this run. Off: ignore it for this run (requires the updated scraper service). Empty: site settings, then the profile's default, normally on."
+              "description": "On: request an override only if the service operator permits it. Empty: respect robots.txt. Off also respects it."
             },
             {
               "name": "rebuild_mapping",
@@ -548,7 +548,7 @@
             "wait_after_load_ms": "state.inputs.wait_after_load_ms|default:null",
             "wait_for_selector_ms": "state.inputs.wait_for_selector_ms|default:null",
             "headers": "state.inputs.headers|default:null",
-            "respect_robots": "state.inputs.respect_robots|default:null",
+            "ignore_robots": "state.inputs.ignore_robots|default:null",
             "rebuild_mapping": "state.inputs.rebuild_mapping|default:null",
             "link_rules_off": "state.inputs.link_rules_off|default:null",
             "trap_pattern_budget": "state.inputs.trap_pattern_budget|default:null",

@@ -27,7 +27,7 @@ EXPECTED = {
 
 
 def test_sitemap_settings_parse_run_and_legacy_layers():
-    assert run_inputs_layer(FIELDS, []) == EXPECTED
+    assert run_inputs_layer(FIELDS, []) == (EXPECTED | {"respect_robots": True})
     assert site_settings_layer(FIELDS) == EXPECTED
     assert coerce_setting("sitemap_source_include", "/catalog/\n/category/") == [
         "/catalog/", "/category/"
@@ -39,7 +39,7 @@ def test_empty_sitemap_settings_are_omitted_from_outbound_layers(value):
     layer = {key: value for key in FIELDS}
     # Existing fields keep their unset semantics; only the new optional keys go.
     layer["max_pages"] = None
-    assert run_inputs_layer(layer, []) == {"max_pages": None}
+    assert run_inputs_layer(layer, []) == {"max_pages": None, "respect_robots": True}
     assert site_settings_layer(layer) == {"max_pages": None}
     profile = Profile("connection", "profile", "https://generic.test", "token", None, "", "",
                       defaults=layer)
@@ -49,7 +49,7 @@ def test_empty_sitemap_settings_are_omitted_from_outbound_layers(value):
 @pytest.mark.parametrize("key", ["sitemap_source_include", "sitemap_source_exclude"])
 @pytest.mark.parametrize("value", ["[]", [" ", "\t"]])
 def test_empty_source_arrays_are_omitted_after_canvas_coercion(key, value):
-    assert run_inputs_layer({key: value}, []) == {}
+    assert run_inputs_layer({key: value}, []) == {"respect_robots": True}
     assert site_settings_layer({key: value}) == {}
 
 

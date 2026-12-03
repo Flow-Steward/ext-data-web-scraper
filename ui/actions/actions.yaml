@@ -133,6 +133,9 @@ actions:
   - name: headers
     type: object
     required: false
+  - name: ignore_robots
+    type: boolean
+    required: false
   - name: respect_robots
     type: boolean
     required: false
