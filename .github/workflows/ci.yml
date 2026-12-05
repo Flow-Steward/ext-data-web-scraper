@@ -16,6 +16,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the published service contract
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Flow-Steward/web-scraper-service
+          ref: 255c56f1537ed4cbf4ae377edfae6fa638a56e73 # v0.2.2
+          path: .upstream-service
+          sparse-checkout: contract
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
@@ -31,6 +39,8 @@ jobs:
       - name: Repository workflow contracts
         run: python -m pytest -q -p no:cacheprovider .github/tests
       - name: Extension tests
+        env:
+          WEB_SCRAPER_CONTRACT_DIR: ${{ github.workspace }}/.upstream-service/contract
         run: |
           if [ -d tests ]; then python -m pytest -q -p no:cacheprovider tests; else echo "no tests/"; fi
       - name: Package the archive

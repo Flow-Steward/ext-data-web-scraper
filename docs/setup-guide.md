@@ -185,8 +185,9 @@ Do these once per Flow Steward project, in this order.
      at `http://web-scraper:8080`.
    - `WSS_ALLOW_CHALLENGE_CLICK=1` allows the checkbox click on protected sites;
      `WSS_ALLOW_SOLVERS=1` allows paid solvers. Both are off by default; use them only
-     where you may. `WSS_ALLOW_ROBOTS_OVERRIDE=1` allows a run to request an
-     override with **Ignore robots.txt**. The operator permission is off by default.
+     where you may. In service 0.2.2, set `WSS_ALLOW_ROBOTS_OVERRIDE=0` to
+     prohibit robots.txt overrides. Earlier service versions require
+     `WSS_ALLOW_ROBOTS_OVERRIDE=1` to allow overrides.
    - Optional limits `WSS_LIMIT_<NAME>`, e.g. `WSS_LIMIT_MAX_PAGES_PER_JOB`.
    - A service on a private address (Docker network, 10.x, 192.168.x) needs
      `FS_ALLOW_PRIVATE_REMOTE_URLS=1` in the platform's environment
@@ -563,8 +564,8 @@ the service's. Webhooks and schedules pass the same fields.
 - **Extra HTTP headers** (`headers`) — e.g. `{"Accept-Language": "de-DE"}`; no
   credentials or cookies.
 - **Ignore robots.txt** (`ignore_robots`) — empty or off honours robots.txt.
-  On requests an override, which requires the service operator to set
-  `WSS_ALLOW_ROBOTS_OVERRIDE=1`. Older workflow revisions using the legacy
+  On requests an override. Service 0.2.2 allows it unless the operator sets
+  `WSS_ALLOW_ROBOTS_OVERRIDE=0`. Older workflow revisions using the legacy
   checkbox honour robots.txt. Re-import **Scrape a site** for the new checkbox.
 - **Links not to skip** (`link_rules_off`) — a list of link rules to switch off for
   this run, e.g. `["facet_params"]`. Empty: every rule on. See *Links the scraper

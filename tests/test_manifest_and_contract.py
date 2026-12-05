@@ -285,7 +285,7 @@ def test_contract_examples_validate():
 
 
 @pytest.mark.skipif(
-    not (UPSTREAM / "schemas").is_dir(),
+    "WEB_SCRAPER_CONTRACT_DIR" not in os.environ and not (UPSTREAM / "schemas").is_dir(),
     reason=f"service contract not found at {UPSTREAM}; set WEB_SCRAPER_CONTRACT_DIR to check for drift",
 )
 def test_vendored_schemas_have_not_drifted_from_the_service_contract():
@@ -296,6 +296,9 @@ def test_vendored_schemas_have_not_drifted_from_the_service_contract():
     assert not changed, (
         f"copy the changed contract schemas again and review the extension: {changed}"
     )
+    assert (UPSTREAM / "openapi.yaml").read_bytes() == (
+        ROOT / "service_contract" / "openapi.yaml"
+    ).read_bytes(), "OpenAPI changed upstream"
     upstream_examples = {p.name: p.read_bytes() for p in (UPSTREAM / "examples").glob("*")}
     examples = {p.name: p.read_bytes() for p in (ROOT / "tests" / "contract_examples").glob("*")}
     assert upstream_examples == examples, "contract examples changed upstream"
