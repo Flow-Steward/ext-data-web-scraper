@@ -20,11 +20,13 @@ def main() -> None:
     if not skill_files:
         raise SystemExit("No Web Scraper Agent Plugin skills found")
 
-    for client, manifest_path, prefix in (
-        ("chatgpt", "plugin.json", f"plugins/{PLUGIN_NAME}/"),
-        ("claude", ".claude-plugin/plugin.json", ""),
+    # The Claude manifest stays where Claude Code reads it: agent-plugin/ is also the
+    # plugin root that .claude-plugin/marketplace.json installs from this repository.
+    for client, source_path, manifest_path, prefix in (
+        ("chatgpt", "chatgpt/plugin.json", "plugin.json", f"plugins/{PLUGIN_NAME}/"),
+        ("claude", ".claude-plugin/plugin.json", ".claude-plugin/plugin.json", ""),
     ):
-        source_manifest = SOURCE / client / "plugin.json"
+        source_manifest = SOURCE / source_path
         manifest = json.loads(source_manifest.read_text(encoding="utf-8"))
         manifest["version"] = version
         filename = output / f"{PLUGIN_NAME}-{client}.zip"

@@ -52,3 +52,18 @@ def test_agent_plugin_assets_match_the_extension_version_and_share_skills():
             "README.md",
             *(f"skills/{name}/SKILL.md" for name in SKILLS),
         }
+
+
+def test_claude_code_can_install_the_plugin_from_this_repository():
+    marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text("utf-8"))
+    [entry] = marketplace["plugins"]
+    plugin_root = ROOT / entry["source"]
+    manifest = json.loads((plugin_root / ".claude-plugin" / "plugin.json").read_text("utf-8"))
+    extension = yaml.safe_load((ROOT / "extension.yaml").read_text(encoding="utf-8"))
+
+    assert manifest["name"] == entry["name"] == "web-scraper-agent"
+    # Claude Code offers an update only when this version changes: raise both together.
+    assert manifest["version"] == extension["version"]
+    assert {path.parent.name for path in plugin_root.glob("skills/*/SKILL.md")} == set(SKILLS)
+    guide = (ROOT / "docs" / "agent-plugin.md").read_text(encoding="utf-8")
+    assert f"claude plugin install {entry['name']}@{marketplace['name']}" in guide

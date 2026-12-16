@@ -1,6 +1,0 @@
-{
-  "name": "web-scraper-agent",
-  "description": "Set up, run and troubleshoot the Flow Steward Web Scraper extension.",
-  "author": {"name": "Flow Steward"},
-  "homepage": "https://github.com/Flow-Steward/ext-data-web-scraper/blob/main/docs/agent-plugin.md"
-}
