@@ -1,0 +1,12 @@
+{
+  "name": "flow-steward-web-scraper",
+  "interface": {"displayName": "Flow Steward Web Scraper"},
+  "plugins": [
+    {
+      "name": "web-scraper-agent",
+      "source": {"source": "local", "path": "./plugins/web-scraper-agent"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

@@ -35,7 +35,7 @@ EXCLUDED_DIRECTORIES = {
     "contract_examples",
 }
 EXCLUDED_FILES = {".fs-extension-install.yaml", ".fs-package.yaml"}
-REPOSITORY_TOOLING = {".github", "dist"}
+REPOSITORY_TOOLING = {".github", "agent-plugin", "dist"}
 TARGETS = {"linux-amd64": "x86_64", "linux-arm64": "aarch64"}
 MAX_ZIP_BYTES = 50 * 1024 * 1024
 MAX_UNPACKED_BYTES = 150 * 1024 * 1024

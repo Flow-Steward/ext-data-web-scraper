@@ -203,6 +203,7 @@ def test_repository_tooling_is_not_in_an_installed_archive(tmp_path, monkeypatch
         "extension.yaml": "extension_id: acme.packaging-probe\nversion: 1.0.0\n",
         "main.py": "print('runtime')\n",
         "tests/test_runtime.py": "def test_runtime(): pass\n",
+        "agent-plugin/skills/web-scraper-setup/SKILL.md": "# Setup\n",
         contract_path: Path(__file__).read_text(),
         ".github/scripts/package_extension.py": package_path.read_text(),
         ".github/workflows/release.yml": (

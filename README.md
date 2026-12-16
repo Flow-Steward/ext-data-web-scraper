@@ -20,6 +20,10 @@ profile and run.
 - Catalog category: Data (also AI)
 - Licence: Apache-2.0 (see `LICENSE`, `NOTICE`)
 
+Use the [Web Scraper Agent Plugin](docs/agent-plugin.md) in ChatGPT or Claude to
+set up Web Scraper, check a small trial run or diagnose a result. The extension
+also links to the plugin from **Support**.
+
 ## What it contains
 
 | Part | Where |
@@ -29,7 +33,7 @@ profile and run.
 | Composite action `build_mapping` (ADR 0065), its implementation workflow, the mapping agent and skill | `artifacts/workflows/impl_build_mapping.yaml`, `artifacts/agents/`, `artifacts/skills/` |
 | Read-only workflows of the extension: Scrape a site, Scraper events, Service maintenance | `artifacts/workflows/` (generated from the templates by `.github/scripts/extension_workflows.py`) |
 | Templates to import into a project (Workflows → Import YAML) | `templates/scrape_site.bundle.yaml`, `templates/scraper_events.bundle.yaml`, `templates/service_maintenance.bundle.yaml` (same content as the `.bundle.json` files) |
-| Extension pages: Profiles (first), Service, Guide, Runs, Run detail, About (Service, Runs and Run detail use the profile chosen in the page's selector) | `ui/` |
+| Extension pages: Profiles (first), Service, Guide, Runs, Run detail, About, Support (Service, Runs and Run detail use the profile chosen in the page's selector) | `ui/` |
 | The service contract the actions call (copied; a test fails when it drifts) | `service_contract/` |
 
 ### Actions

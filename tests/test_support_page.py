@@ -40,7 +40,12 @@ def _assert_support(load):
     ]
     assert components and all(component["type"] == "markdown" for component in components)
     text = "\n".join(c.get("body", c.get("content", "")) for c in components)
-    for url in (f"{REPOSITORY}/issues/new/choose", f"{REPOSITORY}/issues", REPOSITORY):
+    for url in (
+        f"{REPOSITORY}/blob/main/docs/agent-plugin.md",
+        f"{REPOSITORY}/issues/new/choose",
+        f"{REPOSITORY}/issues",
+        REPOSITORY,
+    ):
         assert f"]({url})" in text
     for detail in (
         "GitHub account",
