@@ -1,0 +1,13 @@
+{
+  "name": "flow-steward-web-scraper",
+  "owner": {"name": "Flow Steward"},
+  "description": "Agent plugin for the Flow Steward Web Scraper extension.",
+  "plugins": [
+    {
+      "name": "web-scraper-agent",
+      "source": "./agent-plugin",
+      "description": "Set up, run and troubleshoot the Flow Steward Web Scraper extension.",
+      "category": "productivity"
+    }
+  ]
+}

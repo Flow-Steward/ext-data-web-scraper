@@ -1,0 +1,11 @@
+{
+  "name": "web-scraper-agent",
+  "displayName": "Web Scraper Agent",
+  "version": "0.1.32",
+  "description": "Set up, run and troubleshoot the Flow Steward Web Scraper extension.",
+  "author": {"name": "Flow Steward"},
+  "homepage": "https://github.com/Flow-Steward/ext-data-web-scraper/blob/main/docs/agent-plugin.md",
+  "repository": "https://github.com/Flow-Steward/ext-data-web-scraper",
+  "license": "Apache-2.0",
+  "keywords": ["flow-steward", "web-scraper", "scraping", "mcp"]
+}

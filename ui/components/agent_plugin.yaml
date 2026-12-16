@@ -1,0 +1,7 @@
+component_id: support_agent_plugin
+type: markdown
+title: Set up with an AI assistant
+content: |
+  Use ChatGPT or Claude to connect Web Scraper, try a small catalogue run and check its results.
+
+  [Install the Web Scraper Agent Plugin](https://github.com/Flow-Steward/ext-data-web-scraper/blob/main/docs/agent-plugin.md)
