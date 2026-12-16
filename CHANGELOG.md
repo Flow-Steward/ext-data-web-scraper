@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.32
 
 - Add a Web Scraper Agent Plugin link to **Support**. Releases now include
   separate ChatGPT and Claude packages for setup, bounded runs and diagnostics.
